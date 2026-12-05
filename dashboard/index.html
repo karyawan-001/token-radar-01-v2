@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Northstar — Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="hero">
+  <div class="eyebrow">MAKE.FUN · TOKEN-RADAR-01 · SNAPSHOT 2026-11-14 · DEFI LLAMA</div>
+  <h1>Northstar <span>Token Launch Radar</span></h1>
+  <p class="tag">Which pre-token protocol is worth farming next — priced from its own
+  live-token peers, crossed with fitted launch odds, and costed to the dollar.</p>
+  <div class="kpis" id="kpis"></div>
+</header>
+
+<section class="strip" id="integrity">
+  <h2>Integrity strip — what counts as a launch</h2>
+  <p id="integrityText"></p>
+  <div class="lanes" id="lanes"></div>
+</section>
+
+<section class="cover">
+  <div>
+    <h2>Top of the board</h2>
+    <p class="sub">Expected value = peer-fitted launch value × fitted launch odds.
+    Net/hour assumes the farmer captures 0.1% of the expected value, less costs.</p>
+    <table class="top" id="topTable">
+      <thead><tr><th>#</th><th>Protocol</th><th>TVL</th><th>Peer value</th><th>Odds</th><th>Expected</th><th>Net/h</th><th>Verdict</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div>
+    <h2>Size curve</h2>
+    <p class="sub">Live tokens (grey) set the curve; ranked pre-token protocols (teal)
+    sit on it. Log–log, market cap against TVL.</p>
+    <div id="scatter"></div>
+    <div class="legend"><span class="dot live"></span> live token
+    <span class="dot ranked"></span> ranked pre-token
+    <span class="dot watch"></span> watchlist</div>
+  </div>
+</section>
+
+<section class="boardsec">
+  <h2>The board — <span id="boardCount"></span></h2>
+  <div class="filters">
+    <input id="q" type="search" placeholder="Search name or slug…" aria-label="Search">
+    <select id="fCat" aria-label="Category"><option value="">All categories</option></select>
+    <select id="fChain" aria-label="Chain"><option value="">All chains</option></select>
+    <label class="chk"><input id="fWatch" type="checkbox"> Watchlist only</label>
+    <select id="fSort" aria-label="Sort">
+      <option value="exp">Sort: expected value</option>
+      <option value="tvl">Sort: TVL</option>
+      <option value="odds">Sort: launch odds</option>
+      <option value="net">Sort: net/hour</option>
+    </select>
+  </div>
+  <table class="board" id="boardTable">
+    <thead><tr><th>#</th><th>Protocol</th><th>Category</th><th>Chains</th><th>TVL</th><th>7d</th><th>Peer value</th><th>Odds</th><th>Expected</th><th>Net/h</th><th>Verdict</th><th>Rank range</th><th></th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="hint">Click a row for its detail view: value breakdown, odds parts,
+  size-curve position and the costed farm plan. Tick up to three rows to compare.</p>
+</section>
+
+<aside id="detail" class="detail" hidden></aside>
+
+<section class="compare" id="compareSec" hidden>
+  <h2>Compare — side by side</h2>
+  <div class="compareGrid" id="compareGrid"></div>
+</section>
+
+<section class="whatif">
+  <h2>What-if — re-run every verdict</h2>
+  <div class="sliders">
+    <label>Odds haircut <span id="vHair">0%</span><input id="sHair" type="range" min="0" max="50" value="0"></label>
+    <label>Airdrop share <span id="vShare">0.1%</span><input id="sShare" type="range" min="1" max="50" value="1"></label>
+    <label>Gas multiplier <span id="vGas">1.0×</span><input id="sGas" type="range" min="5" max="30" value="10"></label>
+  </div>
+  <p class="sub" id="whatifNote"></p>
+</section>
+
+<section class="lab">
+  <h2>Model lab — fitted, then tested blind</h2>
+  <div id="labText"></div>
+  <table class="labTable" id="labTable">
+    <thead><tr><th>Check</th><th>Result</th><th>What it means</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</section>
+
+<section class="ledger">
+  <h2>The ledger — all 758 protocols accounted for</h2>
+  <div class="ledgerGrid">
+    <div><h3>Live tokens — top by TVL</h3><ol id="liveList"></ol><p class="sub" id="liveNote"></p></div>
+    <div><h3>Set aside — and why</h3><ol id="asideList"></ol><p class="sub" id="asideNote"></p></div>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Method.</strong> Value: each category's median market-cap-per-TVL
+  among its live-token peers, winsorised at the 90th percentile of live
+  multiples and shrunk toward the global median, tilted by the fitted size
+  slope (multiples fall as TVL grows). Odds: logistic
+  regression on all 758 protocols (TVL, age, 7-day growth, category launch rate,
+  plus a placebo term that is fitted and rejected). Expected value = peer value ×
+  odds. Farm verdicts net a stated 0.1% airdrop share against gas (per-chain table)
+  and fees — FARM at net ≥ $500/hour, THIN at ≥ $50/hour, else SKIP. The snapshot
+  is frozen at 2026-11-14; a protocol is said to record no
+  token, never to have none. This program is deterministic: two runs write the
+  same bytes.</p>
+  <p class="fine">Northstar Radar · peerfit-1 · Built for make.fun token-radar-01.
+  Implied values are the entry's own estimates, not predictions and not financial advice.</p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
